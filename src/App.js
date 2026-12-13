@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { Link } from "react-scroll";
 import { FaGithub, FaLinkedin, FaEnvelope, FaBars, FaTimes } from "react-icons/fa";
 
-import profilePic from "./profile.png";
+const profilePic = `${process.env.PUBLIC_URL}/profile.png`;
 
 const GITHUB = "https://github.com/rishavranjan808";
 
