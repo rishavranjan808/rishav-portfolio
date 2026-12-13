@@ -1,751 +1,398 @@
-```jsx
 // src/App.js
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-scroll";
-import {
-  FaGithub,
-  FaLinkedin,
-  FaEnvelope,
-  FaPhoneAlt,
-  FaMapMarkerAlt,
-} from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaEnvelope, FaBars, FaTimes } from "react-icons/fa";
 
 import profilePic from "./profile.png";
 
+const GITHUB = "https://github.com/rishavranjan808";
+
+// TODO: replace each "#" / GITHUB link with the real repo or live demo URL
+const projects = [
+  {
+    title: "Atlas Enterprise AI",
+    link: GITHUB,
+    description:
+      "Enterprise knowledge assistant that answers questions over uploaded documents using RAG. Combines document ingestion, grounded answers, safety checks, human-in-the-loop review, audit logging and observability. Deployed with Docker, Amazon ECR, EC2 and GitHub Actions. Built while learning production AI architecture, then extended by me.",
+    tech: ["FastAPI", "LangGraph", "Amazon Bedrock", "Pinecone", "PostgreSQL", "Docker"],
+  },
+  {
+    title: "RAG Evaluation Lab",
+    link: GITHUB,
+    description:
+      "Evaluates a LangChain RAG pipeline on 20 question-and-answer pairs using DeepEval, and compares saved evaluation runs side by side. Built to measure answer quality instead of guessing.",
+    tech: ["LangChain", "DeepEval", "Python"],
+  },
+  {
+    title: "DermaVoice",
+    link: "https://github.com/rishavranjan808/AI_Skin_Bot",
+    description:
+      "Voice-first skin-health assistant. Speak your symptoms, add a photo, and get a spoken answer. Speech-to-text, a vision-language model and text-to-speech, with guardrails for silent audio, unclear transcripts and urgent symptoms. A prototype, not a diagnostic tool.",
+    tech: ["Groq Whisper", "Vision LLM", "Deepgram", "Streamlit"],
+  },
+  {
+    title: "Agentic Text-to-SQL",
+    link: GITHUB,
+    description:
+      "Agent that turns plain-English questions into SQL, runs them and returns the answer.",
+    tech: ["LangChain", "Llama 3", "Groq", "Streamlit"],
+  },
+];
+
+const experience = [
+  {
+    role: "Data Analyst (Contract)",
+    company: "Havas Media, London",
+    period: "Jan 2023 – Jan 2026",
+    points: [
+      "Analysed user behaviour from CRM, survey and digital interaction data, contributing to a 10% improvement in user retention.",
+      "Built predictive and segmentation models in Python to identify behavioural cohorts and inform targeting.",
+      "Designed SQL and Python pipelines feeding Power BI dashboards that reduced ad-hoc reporting by 30%.",
+      "Added validation and quality checks so teams could trust the datasets behind their reporting.",
+    ],
+  },
+  {
+    role: "Data Analyst Intern",
+    company: "Atreya Innovations Limited",
+    period: "Jan 2022 – Jul 2022",
+    points: [
+      "Built a U-Net model in TensorFlow for medical image segmentation, improving model accuracy by 13%.",
+      "Closed data collection gaps to improve dataset coverage for machine learning.",
+      "Worked with engineers to deploy a real-time prediction server.",
+    ],
+  },
+];
+
+const skills = [
+  {
+    title: "AI & LLM",
+    items: "RAG, LangChain, LangGraph, Amazon Bedrock, Pinecone, Groq, DeepEval, NLP",
+  },
+  {
+    title: "Engineering",
+    items: "Python, FastAPI, Streamlit, Docker, GitHub Actions, AWS (EC2, ECR), PostgreSQL",
+  },
+  {
+    title: "Data",
+    items: "SQL, PySpark, Power BI, Databricks, Snowflake, Excel, A/B testing",
+  },
+  {
+    title: "Machine learning",
+    items: "TensorFlow, classification, regression, image segmentation",
+  },
+];
+
+const education = [
+  {
+    school: "Heriot-Watt University",
+    detail: "MSc Artificial Intelligence",
+    extra: "Edinburgh, UK · Jan 2023 – May 2024",
+  },
+  {
+    school: "MIT ADT University",
+    detail: "BTech Bioengineering",
+    extra: "Pune, India · Aug 2018 – Jul 2022",
+  },
+];
+
+// Courses completed (no links, so nothing points to a dead "#")
+const courses = [
+  "Snowflake Masterclass",
+  "Databricks SQL for Data Analysis",
+  "Generative AI with LangChain and Hugging Face",
+  "Microsoft Power Automate",
+  "Azure Databricks and Spark SQL",
+];
+
+const navItems = ["about", "experience", "projects", "skills", "education", "contact"];
+
+function SectionTitle({ number, children }) {
+  return (
+    <h2 className="flex items-center text-2xl md:text-3xl font-bold text-lightest-slate mb-10">
+      <span className="font-mono text-green text-xl mr-3 font-normal">{number}.</span>
+      {children}
+      <span className="flex-1 h-px bg-lightest-navy ml-5 max-w-xs"></span>
+    </h2>
+  );
+}
+
 export default function App() {
-  const sections = [
-    "about",
-    "education",
-    "experience",
-    "projects",
-    "skills",
-    "certifications",
-    "contact",
-  ];
-
-  // ===== PROJECTS =====
-  const projects = [
-    {
-      title: "Airline Revenue & Occupancy Analysis",
-      link: "https://github.com/rishavranjan808/Airline_Revenue_data_analysis",
-      description:
-        "SQL and Python analysis of aircraft occupancy, ticket bookings, fare conditions and revenue trends to identify profitability opportunities. Evaluated aircraft-level occupancy rates and simulated a 10% increase in occupancy to assess potential revenue gains.",
-    },
-    {
-      title: "BOILED-Egg Drug Absorption & BBB Prediction",
-      link: "https://github.com/rishavranjan808/Drug_Repurposing_Project-ProDrug-",
-      description:
-        "Cheminformatics tool implementing the BOILED-Egg model to predict gastrointestinal absorption (GIA) and blood-brain barrier (BBB) penetration from molecular properties. Uses RDKit to calculate TPSA and Wildman-Crippen LogP, Shapely for geometric classification, and generates CSV summaries and visualisations of molecular absorption and distribution profiles.",
-    },
-  ];
-
-  // ===== PROFESSIONAL DEVELOPMENT =====
-  const certifications = [
-    {
-      title: "Snowflake Masterclass",
-      link: "#",
-    },
-    {
-      title: "Databricks SQL for Data Analysis",
-      link: "#",
-    },
-    {
-      title: "Generative AI with LangChain and Hugging Face",
-      link: "#",
-    },
-    {
-      title: "Microsoft Power Automate Course",
-      link: "#",
-    },
-    {
-      title: "Azure Databricks and Spark SQL",
-      link: "#",
-    },
-  ];
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <div className="font-sans text-gray-900">
+    <div className="min-h-screen bg-navy text-slate font-sans">
+      {/* NAVBAR */}
+      <nav className="fixed top-0 left-0 w-full z-50 bg-navy/90 backdrop-blur border-b border-lightest-navy">
+        <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+          <span className="font-mono text-green">rishav.</span>
 
-      {/* =====================================================
-          NAVBAR
-      ===================================================== */}
-
-      <nav className="fixed top-0 left-0 w-full backdrop-blur bg-white/80 border-b border-gray-200 z-50">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-
-          <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight">
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600">
-              Rishav&nbsp;Ranjan
-            </span>
-          </h1>
-
-          <ul className="hidden md:flex space-x-6 lg:space-x-8">
-            {sections.map((section) => (
-              <li key={section}>
+          <ul className="hidden md:flex items-center gap-8 font-mono text-sm">
+            {navItems.map((item, i) => (
+              <li key={item}>
                 <Link
-                  to={section}
+                  to={item}
                   smooth={true}
                   duration={600}
-                  offset={-90}
-                  className="cursor-pointer text-gray-700 hover:text-indigo-600 font-medium transition"
+                  offset={-70}
+                  className="cursor-pointer text-light-slate hover:text-green transition"
                 >
-                  {section.charAt(0).toUpperCase() + section.slice(1)}
+                  <span className="text-green mr-1">0{i + 1}.</span>
+                  {item}
                 </Link>
               </li>
             ))}
+            <li>
+              <a
+                href="/resume.pdf"
+                target="_blank"
+                rel="noreferrer"
+                className="px-4 py-2 border border-green text-green rounded hover:bg-green/10 transition"
+              >
+                Resume
+              </a>
+            </li>
           </ul>
 
+          <button
+            className="md:hidden text-green text-xl"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle menu"
+          >
+            {menuOpen ? <FaTimes /> : <FaBars />}
+          </button>
         </div>
+
+        {menuOpen && (
+          <ul className="md:hidden bg-light-navy border-t border-lightest-navy px-6 py-4 space-y-4 font-mono text-sm">
+            {navItems.map((item) => (
+              <li key={item}>
+                <Link
+                  to={item}
+                  smooth={true}
+                  duration={600}
+                  offset={-70}
+                  onClick={() => setMenuOpen(false)}
+                  className="cursor-pointer text-light-slate hover:text-green"
+                >
+                  {item}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <a href="/resume.pdf" target="_blank" rel="noreferrer" className="text-green">
+                resume
+              </a>
+            </li>
+          </ul>
+        )}
       </nav>
 
-      {/* =====================================================
-          ABOUT
-      ===================================================== */}
-
-      <section
-        id="about"
-        className="scroll-mt-32 pt-32 pb-20 bg-gradient-to-br from-indigo-50 via-white to-purple-50"
-      >
-        <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-[1fr,1.4fr] gap-10 items-center">
-
-          <div className="flex justify-center">
-            <div className="relative group">
-
-              <div className="absolute -inset-1 bg-gradient-to-tr from-indigo-400 via-purple-400 to-pink-400 rounded-3xl blur opacity-30 group-hover:opacity-60 transition"></div>
-
-              <div className="relative bg-white rounded-3xl shadow-xl p-3">
-
-                <img
-                  src={profilePic}
-                  alt="Rishav Ranjan"
-                  className="w-64 h-64 md:w-80 md:h-80 rounded-2xl object-cover shadow-lg transform group-hover:scale-[1.02] transition"
-                />
-
-                <div className="mt-4 text-center">
-                  <p className="text-sm text-gray-600">
-                   India
-                  </p>
-                </div>
-
-              </div>
-            </div>
-          </div>
-
+      {/* ABOUT / HERO */}
+      <section id="about" className="max-w-5xl mx-auto px-6 pt-36 pb-24">
+        <div className="grid md:grid-cols-[1.5fr_1fr] gap-12 items-center">
           <div>
-
-            <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-6">
-              About <span className="text-indigo-600">Me</span>
+            <p className="font-mono text-green mb-5">Hi, my name is</p>
+            <h1 className="text-5xl md:text-7xl font-bold text-lightest-slate leading-tight">
+              Rishav Ranjan.
+            </h1>
+            <h2 className="text-3xl md:text-5xl font-bold text-slate mt-2 leading-tight">
+              I build AI systems that ship.
             </h2>
-
-            <p className="text-gray-600 leading-relaxed mb-4">
-              I’m <strong>Rishav Ranjan</strong>, a Data Analyst specialising
-              in{" "}
-              <strong>
-                SQL, Python, Power BI, Excel, and cloud data platforms
-              </strong>
-              , with experience turning CRM, campaign, customer, and user
-              engagement data into actionable business insights.
+            <p className="max-w-xl mt-6">
+              I’m an AI engineer working on RAG systems, agents and voice AI. I spent
+              three years as a data analyst turning messy data into decisions, and I now
+              build and measure AI products: from document assistants with human review
+              to voice and vision tools. I hold an MSc in Artificial Intelligence from
+              Heriot-Watt University.
             </p>
-
-            <p className="text-gray-600 leading-relaxed mb-4">
-              My work spans{" "}
-              <strong>
-                data analysis, segmentation, predictive modelling,
-                data pipelines, KPI reporting, and dashboard development
-              </strong>
-              . At Havas Media, I worked with cross-functional teams to
-              analyse user behaviour and engagement, build analytics data
-              models, and develop interactive Power BI dashboards that reduced
-              ad-hoc reporting by <strong>30%</strong> and contributed to a{" "}
-              <strong>10% improvement in user retention</strong>.
-            </p>
-
-            <p className="text-gray-600 leading-relaxed">
-              I focus on taking data from{" "}
-              <strong>raw datasets to clear, decision-ready insights</strong>,
-              combining strong analytical thinking with reliable data
-              preparation, quality validation, and effective visualisation to
-              help stakeholders understand performance, identify opportunities,
-              and make informed decisions.
-            </p>
-
-            <div className="mt-6 grid sm:grid-cols-2 gap-4">
-
-              <div className="bg-white rounded-2xl p-5 shadow hover:shadow-lg transition">
-                <h3 className="font-semibold text-gray-800">
-                  What I’m good at
-                </h3>
-
-                <p className="text-gray-600 mt-1">
-                  SQL, Python, Power BI, data modelling, segmentation,
-                  predictive analytics and KPI reporting.
-                </p>
-              </div>
-
-              <div className="bg-white rounded-2xl p-5 shadow hover:shadow-lg transition">
-                <h3 className="font-semibold text-gray-800">
-                  Currently
-                </h3>
-
-                <p className="text-gray-600 mt-1">
-                  Exploring data analytics, business intelligence,
-                  automation and applied AI.
-                </p>
-              </div>
-
-            </div>
-
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-
+            <div className="mt-10 flex flex-wrap gap-4">
+              <Link
+                to="projects"
+                smooth={true}
+                duration={600}
+                offset={-70}
+                className="cursor-pointer px-7 py-4 border border-green text-green font-mono text-sm rounded hover:bg-green/10 transition"
+              >
+                See my work
+              </Link>
               <a
                 href="mailto:rishavranjan808@gmail.com"
-                className="inline-flex items-center gap-2 bg-indigo-600 text-white px-4 py-2 rounded-xl shadow hover:bg-indigo-700 transition"
+                className="px-7 py-4 text-light-slate font-mono text-sm rounded border border-lightest-navy hover:border-green hover:text-green transition"
               >
-                <FaEnvelope />
-                Email
+                Email me
               </a>
-
-              <a
-                href="https://www.linkedin.com/in/rishav-ranjan"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-xl shadow hover:bg-blue-700 transition"
-              >
-                <FaLinkedin />
-                LinkedIn
-              </a>
-
-              <a
-                href="https://github.com/rishavranjan808"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 bg-gray-900 text-white px-4 py-2 rounded-xl shadow hover:bg-black transition"
-              >
-                <FaGithub />
-                GitHub
-              </a>
-
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 bg-indigo-600 text-white px-4 py-2 rounded-xl shadow hover:bg-indigo-700 transition"
-              >
-                View Contact
-              </a>
-
             </div>
+          </div>
 
+          <div className="flex justify-center">
+            <div className="relative w-64 h-64 md:w-72 md:h-72">
+              <div className="absolute inset-0 translate-x-4 translate-y-4 border-2 border-green rounded"></div>
+              <img
+                src={profilePic}
+                alt="Rishav Ranjan"
+                className="relative w-full h-full object-cover rounded"
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* =====================================================
-          EDUCATION
-      ===================================================== */}
-
-      <section
-        id="education"
-        className="scroll-mt-32 py-20 bg-white"
-      >
-        <div className="max-w-7xl mx-auto px-6">
-
-          <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-center mb-12">
-            Education
-          </h2>
-
-          <div className="grid md:grid-cols-2 gap-6">
-
-            {[
-              {
-                school: "Heriot-Watt University",
-                detail: "Master of Science in Artificial Intelligence",
-                extra: "Edinburgh, UK • Jan 2023 – May 2024",
-              },
-              {
-                school: "MIT ADT University",
-                detail: "Bachelor of Technology in Bioengineering",
-                extra: "Pune, India • Aug 2018 – Jul 2022",
-              },
-            ].map((e) => (
-
-              <div
-                key={e.school}
-                className="bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-100 rounded-2xl p-6 shadow hover:shadow-lg transition"
-              >
-
-                <h3 className="font-semibold text-xl">
-                  {e.school}
-                </h3>
-
-                <p className="text-gray-700 mt-2">
-                  {e.detail}
-                </p>
-
-                <p className="text-indigo-700 font-medium mt-2">
-                  {e.extra}
-                </p>
-
-              </div>
-
-            ))}
-
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================
-          EXPERIENCE
-      ===================================================== */}
-
-      <section
-        id="experience"
-        className="scroll-mt-32 py-20 bg-gradient-to-br from-gray-50 to-indigo-50"
-      >
-        <div className="max-w-7xl mx-auto px-6">
-
-          <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-center mb-12">
-            Experience
-          </h2>
-
-          <div className="grid md:grid-cols-2 gap-6">
-
-            {/* Havas Media */}
-
-            <div className="bg-white rounded-2xl p-6 shadow hover:shadow-xl transition">
-
-              <h3 className="font-semibold text-xl">
-                Data Analyst (Contract)
+      {/* EXPERIENCE */}
+      <section id="experience" className="max-w-5xl mx-auto px-6 py-24">
+        <SectionTitle number="02">Where I’ve worked</SectionTitle>
+        <div className="space-y-6">
+          {experience.map((job) => (
+            <div key={job.company} className="bg-light-navy rounded-md p-7">
+              <h3 className="text-xl font-semibold text-lightest-slate">
+                {job.role} <span className="text-green">@ {job.company}</span>
               </h3>
-
-              <p className="text-indigo-600 font-medium mt-1">
-                Havas Media, London
-              </p>
-
-              <p className="text-gray-500 mb-4">
-                Jan 2023 – Jan 2026
-              </p>
-
-              <ul className="list-disc ml-5 space-y-2 text-gray-700">
-
-                <li>
-                  Worked within the data team, collaborating with Product,
-                  Marketing and campaign stakeholders to support data-driven
-                  decision-making across user engagement initiatives.
-                </li>
-
-                <li>
-                  Analysed user behaviour and experience data from CRM systems,
-                  surveys and digital interaction platforms, contributing to a{" "}
-                  <strong>10% improvement in user retention</strong>.
-                </li>
-
-                <li>
-                  Developed predictive and segmentation models in Python to
-                  identify behavioural cohorts and engagement patterns,
-                  informing targeting strategy and lifecycle optimisation.
-                </li>
-
-                <li>
-                  Designed SQL and Python data pipelines to transform CRM and
-                  campaign datasets into analytics data models integrated with
-                  Power BI reporting.
-                </li>
-
-                <li>
-                  Designed interactive dashboards tracking user activity,
-                  engagement trends, campaign performance and KPIs, reducing{" "}
-                  <strong>ad-hoc reporting by 30%</strong>.
-                </li>
-
-                <li>
-                  Produced cohort and segmentation analyses to evaluate user
-                  lifecycle behaviour and identify engagement and retention
-                  opportunities.
-                </li>
-
-                <li>
-                  Implemented validation and quality checks to ensure
-                  trustworthy datasets for analytics and reporting across
-                  departments.
-                </li>
-
+              <p className="font-mono text-sm mt-1 mb-4">{job.period}</p>
+              <ul className="space-y-2 list-disc ml-5">
+                {job.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
               </ul>
-
             </div>
-
-            {/* Atreya */}
-
-            <div className="bg-white rounded-2xl p-6 shadow hover:shadow-xl transition">
-
-              <h3 className="font-semibold text-xl">
-                Data Analyst Intern
-              </h3>
-
-              <p className="text-indigo-600 font-medium mt-1">
-                Atreya Innovations Limited
-              </p>
-
-              <p className="text-gray-500 mb-4">
-                Jan 2022 – Jul 2022
-              </p>
-
-              <ul className="list-disc ml-5 space-y-2 text-gray-700">
-
-                <li>
-                  Improved dataset quality by addressing data collection gaps
-                  and engaging underrepresented user groups, increasing
-                  dataset coverage and suitability for machine learning
-                  applications.
-                </li>
-
-                <li>
-                  Designed and implemented a UNET-based deep learning model
-                  using TensorFlow for medical image segmentation, achieving a{" "}
-                  <strong>13% improvement in model accuracy</strong>.
-                </li>
-
-                <li>
-                  Documented end-to-end data pipelines, including source-to-
-                  target mappings and quality control checks, ensuring
-                  transparency and alignment with data governance standards.
-                </li>
-
-                <li>
-                  Collaborated with engineering teams to deploy a real-time
-                  prediction server supporting 24/7 system availability and a
-                  reliable user experience.
-                </li>
-
-              </ul>
-
-            </div>
-
-          </div>
+          ))}
         </div>
       </section>
 
-      {/* =====================================================
-          PROJECTS
-      ===================================================== */}
-
-      <section
-        id="projects"
-        className="scroll-mt-32 py-20 bg-white"
-      >
-        <div className="max-w-7xl mx-auto px-6">
-
-          <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-center mb-12">
-            Projects
-          </h2>
-
-          <div className="grid md:grid-cols-2 gap-6">
-
-            {projects.map((p) => (
-
-              <a
-                key={p.title}
-                href={p.link}
-                target="_blank"
-                rel="noreferrer"
-                className="group rounded-2xl p-6 bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-100 shadow hover:shadow-xl hover:-translate-y-0.5 transition"
-              >
-
-                <h3 className="text-xl font-semibold text-gray-900">
-                  {p.title}
-                </h3>
-
-                <p className="mt-3 text-gray-700 leading-relaxed">
-                  {p.description}
-                </p>
-
-                <p className="mt-4 text-indigo-700 font-medium">
-                  View Project →
-                </p>
-
-              </a>
-
-            ))}
-
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================
-          SKILLS
-      ===================================================== */}
-
-      <section
-        id="skills"
-        className="scroll-mt-32 py-20 bg-gradient-to-br from-purple-50 via-white to-indigo-50"
-      >
-        <div className="max-w-7xl mx-auto px-6">
-
-          <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-center mb-12">
-            Skills
-          </h2>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-
-            {[
-              {
-                title: "Analytics",
-                items:
-                  "SQL, Python, PySpark, Power BI, Excel, Snowflake, Databricks, Salesforce, A/B Testing, Power Automate",
-              },
-              {
-                title: "Process Optimisation",
-                items:
-                  "ETL Processes, Workflow Automation, Regression, Classification, KPI Tracking, Data Quality Checks",
-              },
-              {
-                title: "Tools",
-                items:
-                  "GitHub, Jira, Microsoft Office Suite, Google Workspace",
-              },
-              {
-                title: "Interpersonal",
-                items:
-                  "Stakeholder Communication, Problem Solving, Decision Making, Attention to Detail, Adaptability",
-              },
-            ].map((s) => (
-
-              <div
-                key={s.title}
-                className="bg-white rounded-2xl p-6 shadow hover:shadow-xl transition border border-indigo-100"
-              >
-
-                <h3 className="font-semibold text-xl">
-                  {s.title}
-                </h3>
-
-                <p className="text-gray-700 mt-2">
-                  {s.items}
-                </p>
-
-              </div>
-
-            ))}
-
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================
-          PROFESSIONAL DEVELOPMENT
-      ===================================================== */}
-
-      <section
-        id="certifications"
-        className="scroll-mt-32 py-20 bg-white"
-      >
-        <div className="max-w-7xl mx-auto px-6">
-
-          <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-center mb-12">
-            Professional Development
-          </h2>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-            {certifications.map((c) => (
-
-              <a
-                key={c.title}
-                href={c.link}
-                className="block bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-100 rounded-2xl p-6 shadow hover:shadow-xl transition"
-              >
-
-                <h3 className="font-semibold">
-                  {c.title}
-                </h3>
-
-                <p className="text-indigo-700 mt-2">
-                  View Course →
-                </p>
-
-              </a>
-
-            ))}
-
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================
-          CONTACT
-      ===================================================== */}
-
-      <section
-        id="contact"
-        className="scroll-mt-32 py-20 bg-white"
-      >
-        <div className="max-w-7xl mx-auto px-6">
-
-          <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-center mb-12">
-            Contact
-          </h2>
-
-          <div className="max-w-5xl mx-auto grid md:grid-cols-3 gap-6">
-
-            {/* Email */}
-
+      {/* PROJECTS */}
+      <section id="projects" className="max-w-5xl mx-auto px-6 py-24">
+        <SectionTitle number="03">Things I’ve built</SectionTitle>
+        <div className="grid md:grid-cols-2 gap-6">
+          {projects.map((p) => (
             <a
-              href="mailto:rishavranjan808@gmail.com"
-              className="bg-gradient-to-br from-indigo-600 to-purple-600 text-white rounded-2xl p-6 shadow hover:shadow-xl transition flex items-center gap-4"
-            >
-
-              <FaEnvelope className="text-2xl" />
-
-              <div>
-
-                <p className="font-semibold">
-                  Email
-                </p>
-
-                <p className="text-white/90">
-                  rishavranjan808@gmail.com
-                </p>
-
-              </div>
-
-            </a>
-
-            {/* Phone */}
-
-            <a
-              href="tel:+919110081818"
-              className="bg-white border border-indigo-100 rounded-2xl p-6 shadow hover:shadow-xl transition flex items-center gap-4"
-            >
-
-              <FaPhoneAlt className="text-indigo-600 text-2xl" />
-
-              <div>
-
-                <p className="font-semibold">
-                  Phone
-                </p>
-
-                <p className="text-gray-700">
-                  +91 9110081818
-                </p>
-
-              </div>
-
-            </a>
-
-            {/* Location */}
-
-            <div className="bg-white border border-indigo-100 rounded-2xl p-6 shadow flex items-center gap-4">
-
-              <FaMapMarkerAlt className="text-indigo-600 text-2xl" />
-
-              <div>
-
-                <p className="font-semibold">
-                  Location
-                </p>
-
-                <p className="text-gray-700">
-                  Panvel, India
-                </p>
-
-              </div>
-
-            </div>
-
-          </div>
-
-          {/* Social Links */}
-
-          <div className="mt-10 flex justify-center gap-6">
-
-            <a
-              href="https://github.com/rishavranjan808"
+              key={p.title}
+              href={p.link}
               target="_blank"
               rel="noreferrer"
-              className="p-3 rounded-xl border border-gray-200 hover:border-gray-300 hover:shadow transition"
-              title="GitHub"
+              className="block bg-light-navy rounded-md p-7 hover:-translate-y-1 transition"
             >
-              <FaGithub className="text-2xl" />
+              <h3 className="text-xl font-semibold text-lightest-slate">{p.title}</h3>
+              <p className="mt-3">{p.description}</p>
+              <ul className="flex flex-wrap gap-x-4 gap-y-2 mt-4 font-mono text-xs text-slate">
+                {p.tech.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
             </a>
-
-            <a
-              href="https://www.linkedin.com/in/rishav-ranjan"
-              target="_blank"
-              rel="noreferrer"
-              className="p-3 rounded-xl border border-gray-200 hover:border-gray-300 hover:shadow transition"
-              title="LinkedIn"
-            >
-              <FaLinkedin className="text-2xl text-blue-600" />
-            </a>
-
-          </div>
-
+          ))}
         </div>
       </section>
 
-      {/* =====================================================
-          GET IN TOUCH
-      ===================================================== */}
+      {/* SKILLS */}
+      <section id="skills" className="max-w-5xl mx-auto px-6 py-24">
+        <SectionTitle number="04">What I work with</SectionTitle>
+        <div className="grid sm:grid-cols-2 gap-6">
+          {skills.map((s) => (
+            <div key={s.title} className="border border-lightest-navy rounded-md p-6">
+              <h3 className="font-semibold text-lightest-slate">{s.title}</h3>
+              <p className="mt-2">{s.items}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
-      <div className="flex flex-col items-center justify-center w-full px-6 py-12">
+      {/* EDUCATION */}
+      <section id="education" className="max-w-5xl mx-auto px-6 py-24">
+        <SectionTitle number="05">Education and courses</SectionTitle>
+        <div className="grid md:grid-cols-2 gap-6">
+          {education.map((e) => (
+            <div key={e.school} className="bg-light-navy rounded-md p-6">
+              <h3 className="text-lg font-semibold text-lightest-slate">{e.school}</h3>
+              <p className="mt-1">{e.detail}</p>
+              <p className="font-mono text-sm text-green mt-2">{e.extra}</p>
+            </div>
+          ))}
+        </div>
+        <ul className="mt-8 grid sm:grid-cols-2 gap-x-8 gap-y-2 font-mono text-sm">
+          {courses.map((c) => (
+            <li key={c}>
+              <span className="text-green mr-2">▹</span>
+              {c}
+            </li>
+          ))}
+        </ul>
+      </section>
 
-        <h2 className="text-3xl font-semibold text-indigo-600 mb-4 text-center">
-          Get in Touch
-        </h2>
-
-        <p className="text-gray-700 mb-6 text-center">
-          Feel free to reach out if you want to collaborate on a project,
-          discuss data analytics, or just want to say hello!
+      {/* CONTACT */}
+      <section id="contact" className="max-w-xl mx-auto px-6 py-24 text-center">
+        <p className="font-mono text-green mb-4">06. What’s next?</p>
+        <h2 className="text-4xl md:text-5xl font-bold text-lightest-slate">Get in touch</h2>
+        <p className="mt-5">
+          I’m open to AI engineering roles and to building with early-stage teams. If
+          you’re working on something interesting, send me a message.
         </p>
 
         <form
           action="https://formspree.io/f/xovnaoeb"
           method="POST"
-          className="flex flex-col gap-4 w-full max-w-md"
+          className="flex flex-col gap-4 mt-10 text-left"
         >
-
           <input
             type="text"
             name="name"
-            placeholder="Your Name"
-            className="p-3 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"
+            placeholder="Your name"
             required
+            className="p-3 rounded bg-light-navy border border-lightest-navy text-lightest-slate placeholder-slate focus:border-green outline-none"
           />
-
           <input
             type="email"
             name="email"
-            placeholder="Your Email"
-            className="p-3 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"
+            placeholder="Your email"
             required
+            className="p-3 rounded bg-light-navy border border-lightest-navy text-lightest-slate placeholder-slate focus:border-green outline-none"
           />
-
           <textarea
             name="message"
-            placeholder="Your Message"
+            placeholder="Your message"
             rows="4"
-            className="p-3 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"
             required
+            className="p-3 rounded bg-light-navy border border-lightest-navy text-lightest-slate placeholder-slate focus:border-green outline-none"
           ></textarea>
-
           <button
             type="submit"
-            className="px-6 py-3 bg-indigo-600 text-white rounded-xl shadow-lg hover:bg-indigo-700 transition duration-300"
+            className="px-7 py-4 border border-green text-green font-mono text-sm rounded hover:bg-green/10 transition"
           >
-            Send Message
+            Send message
           </button>
-
         </form>
 
-      </div>
+        <div className="mt-12 flex justify-center gap-6 text-2xl text-light-slate">
+          <a href={GITHUB} target="_blank" rel="noreferrer" title="GitHub" className="hover:text-green">
+            <FaGithub />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/rishav-ranjan"
+            target="_blank"
+            rel="noreferrer"
+            title="LinkedIn"
+            className="hover:text-green"
+          >
+            <FaLinkedin />
+          </a>
+          <a href="mailto:rishavranjan808@gmail.com" title="Email" className="hover:text-green">
+            <FaEnvelope />
+          </a>
+        </div>
+      </section>
 
-      {/* =====================================================
-          FOOTER
-      ===================================================== */}
-
-      <footer className="py-8 text-center text-sm text-gray-500">
-        © {new Date().getFullYear()} Rishav Ranjan. All rights reserved.
+      {/* FOOTER */}
+      <footer className="py-8 text-center font-mono text-xs text-slate">
+        <p>
+          Design inspired by{" "}
+          <a
+            href="https://brittanychiang.com"
+            target="_blank"
+            rel="noreferrer"
+            className="text-green hover:underline"
+          >
+            Brittany Chiang
+          </a>
+          . Built by Rishav Ranjan.
+        </p>
       </footer>
-
     </div>
   );
 }
