@@ -238,17 +238,27 @@ section.rx-alt{background:linear-gradient(var(--bg2),var(--bg))}
 <div class="rx-wrap">
 <div class="rx-sh rx-rv"><span class="rx-n"></span><h2>Where I've worked</h2></div>
 
+
 <div class="rx-card rx-rv">
-<h3>Freelance AI Developer <span class="rx-co">@ EDGEup UK, London</span></h3>
-<div class="rx-date">Aug 2024 – Dec 2025</div>
-<ul>
-<li>Developed and deployed an AI-powered ATS evaluation platform using Gemini, enabling contextual resume analysis, dynamic job matching, and personalized skill-gap assessments.</li>
-<li>Engineered LLM workflows with advanced prompt engineering, guardrails, and evaluation checks to improve response relevance, reliability, and consistency beyond traditional keyword-based matching.</li>
-<li>Built a domain-specific visa intelligence assistant using Retrieval-Augmented Generation (RAG), enabling document-grounded answers to complex UK immigration, Tier 2 employer eligibility, and corporate sponsorship queries.</li>
-<li>Implemented validation and safety checks alongside evaluation workflows to assess AI-generated responses, identify failure cases, and improve answer quality across application scenarios.</li>
-<li>Deployed both applications for end-users, integrating backend services and LLM inference into streamlined workflows for resume optimisation and international job-search guidance.</li>
-</ul>
+  <h3>Freelance AI Developer
+    <span class="rx-co">@ EDGEup UK, London</span>
+  </h3>
+  <div class="rx-date">Aug 2024 – Dec 2025</div>
+  <ul>
+    <li>Engineered an AI-powered ATS evaluation platform using Python and Gemini 2.5 Flash, combining OCR-based character recognition and text extraction to process resumes and enable contextual candidate evaluation.</li>
+
+    <li>Developed resume parsing and job-description matching workflows that leveraged extracted text and LLM-based semantic analysis to identify relevant skills, experience, and candidate-job alignment beyond rigid keyword matching.</li>
+
+    <li>Implemented prompt engineering, validation guardrails, and LLM evaluation checks to improve response relevance, consistency, and reliability across resume assessment scenarios.</li>
+
+    <li>Automated personalised recruiter feedback, skill-gap analysis, and resume improvement recommendations, including grammar and content corrections.</li>
+
+    <li>Built a UK visa intelligence assistant using Retrieval-Augmented Generation (RAG), enabling document-grounded responses to complex immigration regulations, Tier 2 employer eligibility, and corporate sponsorship queries.</li>
+
+    <li>Deployed both AI applications for end-users, integrating document processing, LLM inference, and conversational workflows into practical job-search and application tools.</li>
+  </ul>
 </div>
+
 
 <div class="rx-card rx-rv" style="margin-top:26px">
 <h3>Data Science Intern <span class="rx-co">@ Atreya Innovations Ltd, Pune</span></h3>
@@ -271,54 +281,133 @@ section.rx-alt{background:linear-gradient(var(--bg2),var(--bg))}
 <div class="rx-grid">
 
 <div class="rx-card rx-proj rx-rv">
-<div class="rx-no">01 / 05</div>
+<div class="rx-no">01 / 06</div>
 <h3>AskLedger</h3>
 <p>Enterprise knowledge assistant that answers questions over uploaded documents using RAG. Files go straight to private S3, are embedded with Amazon Bedrock and indexed in Pinecone, and a LangGraph workflow retrieves context, answers with sources and applies guardrails. Includes conversation memory, human-in-the-loop approvals, audit logging, optional tracing, and automated deployment with Docker, Amazon ECR, EC2 and GitHub Actions.</p>
 <div class="rx-chips"><span>FastAPI</span><span>LangGraph</span><span>Amazon Bedrock</span><span>Pinecone</span><span>PostgreSQL</span><span>Docker</span><span>GitHub Actions</span></div>
 </div>
 
 <div class="rx-card rx-proj rx-rv">
-<div class="rx-no">02 / 05</div>
+<div class="rx-no">02 / 06</div>
 <h3>Itinera</h3>
 <p>A multi-agent travel-planning assistant built with LangGraph and MCP, where a supervisor agent coordinates specialist agents to generate travel plans. Implements input guardrails to validate user requests, a custom Weather MCP server for external tool integration, and human-in-the-loop (HITL) approval workflows to review, approve, or request revisions before finalising itineraries. Features a FastAPI backend, interactive web interface, and MCP client utilities.</p>
-<div class="rx-chips"><span>LangGraph</span><span>MCP</span><span>FastAPI</span><span>Guardrails</span><span>Human-in-the-loop</span><span>Python</span></div>
+<div class="rx-chips"><span>LangGraph</span><span>MCP</span><span>FastAPI</span><span>Guardrails</span><span>Human-in-the-loop</span></div>
 </div>
 
 <div class="rx-card rx-proj rx-rv">
-<div class="rx-no">03 / 05</div>
+<div class="rx-no">03 / 06</div>
 <h3>RAG Evaluation Lab</h3>
 <p>A RAG evaluation platform built with LangChain, OpenAI, and DeepEval to systematically assess retrieval and response quality against a curated PDF-based question-answer dataset. Implements four evaluation metrics: answer relevancy, faithfulness, context relevancy, and correctness, using LLM-as-a-Judge evaluation. Runs experiments across different retrieval configurations, saves evaluation results, and visualises metric comparisons through an interactive Streamlit dashboard.</p>
-<div class="rx-chips"><span>LangChain</span><span>DeepEval</span><span>Python</span></div>
+<div class="rx-chips"><span>LangChain</span><span>DeepEval</span></div>
 </div>
 
 <div class="rx-card rx-proj rx-rv">
-<div class="rx-no">04 / 05</div>
+<div class="rx-no">04 / 06</div>
 <h3>DermaVoice</h3>
 <p>A multimodal, voice-enabled AI skin-health assistant that combines speech recognition, image understanding, and text-to-speech to deliver conversational skin assessments. Integrates Groq Whisper for symptom transcription, a vision-language LLM for analysing skin images alongside patient-reported symptoms, and Deepgram for natural speech generation. Built with Streamlit and Python, featuring audio validation, transcript checks, urgent-symptom screening, and temporary file cleanup.</p>
-<div class="rx-chips"><span>Voice AI</span></div>
+<div class="rx-chips"><span>Multimodal AI</span><span>Voice AI</span><span>Guardrails</span><span>Speech-to-Text</span><span>Text-to-Speech</span></div>
 </div>
 
 <div class="rx-card rx-proj rx-rv">
-<div class="rx-no">05 / 05</div>
-<h3>Agentic Text-to-SQL</h3>
+<div class="rx-no">05 / 06</div>
+<h3>AskDB</h3>
 <p>An AI-powered Text-to-SQL assistant that converts natural language questions into executable SQL queries using LangChain, Llama 3 (Groq API), and Zero-Shot ReAct prompting. The agent dynamically selects database tools, reasons through multi-step queries, executes SQL, and handles errors autonomously. Supports SQLite and MySQL through SQLAlchemy, with a Streamlit chat interface featuring conversation memory and real-time streaming of agent execution.</p>
-<div class="rx-chips"><span>Agents</span><span>SQL</span></div>
+<div class="rx-chips"><span>Text-to-SQL</span><span>Agentic AI</span><span>LangChain</span><span>Groq API</span><span>SQLAlchemy</span></div>
 </div>
 
+
+<div class="rx-card rx-proj rx-rv">
+<div class="rx-no">06 / 06</div>
+<h3>AgentPress</h3>
+<p>A multi-agent AI research and content generation system built with CrewAI and GPT-4. A Research Agent searches educational YouTube content and extracts key concepts, while a Writer Agent transforms the findings into structured technical articles. Uses sequential agent orchestration, tool integration, agent memory and caching to automate the research-to-writing workflow.</p>
+<div class="rx-chips"><span>Agentic AI</span><span>CrewAI</span><span>LLM Orchestration</span><span>Tool Calling</span><span>Prompt Engineering</span></div>
+</div>
 </div>
 </div>
 </section>
 
+
+<style>
+  .rx-sk-2x2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 768px) {
+    .rx-sk-2x2 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
 <section class="rx-s rx-alt" id="skills">
-<div class="rx-wrap">
-<div class="rx-sh rx-rv"><span class="rx-n"></span><h2>What I work with</h2></div>
-<div class="rx-sk">
-<div class="rx-card rx-rv"><h3>AI &amp; LLM</h3><div class="rx-chips"><span>RAG</span><span>LangChain</span><span>LangGraph</span><span>Amazon Bedrock</span><span>Pinecone</span><span>Groq</span><span>DeepEval</span><span>NLP</span></div></div>
-<div class="rx-card rx-rv"><h3>Engineering</h3><div class="rx-chips"><span>Python</span><span>FastAPI</span><span>Streamlit</span><span>Docker</span><span>GitHub Actions</span><span>AWS (EC2, ECR)</span><span>PostgreSQL</span></div></div>
-<div class="rx-card rx-rv"><h3>Data</h3><div class="rx-chips"><span>SQL</span><span>PySpark</span><span>Power BI</span><span>Databricks</span><span>Snowflake</span><span>Excel</span><span>A/B testing</span></div></div>
-<div class="rx-card rx-rv"><h3>Machine learning</h3><div class="rx-chips"><span>TensorFlow</span><span>Classification</span><span>Regression</span><span>Image segmentation</span></div></div>
-</div>
-</div>
+  <div class="rx-wrap">
+    <div class="rx-sh rx-rv">
+      <span class="rx-n"></span>
+      <h2>What I work with</h2>
+    </div>
+
+    <!-- Added rx-sk-2x2 to enforce 2 cards per row -->
+    <div class="rx-sk rx-sk-2x2">
+      <!-- Row 1, Left -->
+      <div class="rx-card rx-rv">
+        <h3>Generative AI &amp; Agents</h3>
+        <div class="rx-chips">
+          <span>LLMs</span>
+          <span>Agentic AI</span>
+          <span>Multi-Agent Orchestration</span>
+          <span>LangGraph</span>
+          <span>LangChain</span>
+          <span>MCP</span>
+          <span>Amazon Bedrock</span>
+        </div>
+      </div>
+
+      <!-- Row 1, Right -->
+      <div class="rx-card rx-rv">
+        <h3>RAG, Retrieval &amp; Evaluation</h3>
+        <div class="rx-chips">
+          <span>RAG</span>
+          <span>Prompt Engineering</span>
+          <span>Guardrails</span>
+          <span>AI Evaluation</span>
+          <span>Pinecone</span>
+          <span>ChromaDB</span>
+          <span>FAISS</span>
+          <span>Hugging Face</span>
+        </div>
+      </div>
+
+      <!-- Row 2, Left -->
+      <div class="rx-card rx-rv">
+        <h3>Machine Learning &amp; Data</h3>
+        <div class="rx-chips">
+          <span>Python</span>
+          <span>SQL</span>
+          <span>TensorFlow</span>
+          <span>Scikit-learn</span>
+          <span>Transformers</span>
+          <span>NLP</span>
+          <span>Pandas</span>
+          <span>NumPy</span>
+        </div>
+      </div>
+
+      <!-- Row 2, Right -->
+      <div class="rx-card rx-rv">
+        <h3>Backend, Cloud &amp; Tools</h3>
+        <div class="rx-chips">
+          <span>FastAPI</span>
+          <span>Streamlit</span>
+          <span>Docker</span>
+          <span>AWS EC2</span>
+          <span>AWS Lambda</span>
+          <span>Git</span>
+          <span>Power BI</span>
+          <span>Power Automate</span>
+        </div>
+      </div>
 </section>
 
 <section class="rx-s" id="education">
