@@ -143,7 +143,7 @@ export default function App() {
             ))}
             <li>
               <a
-                href="/resume.pdf"
+                href="/Rishav_Ranjan_Resume.pdf"
                 target="_blank"
                 rel="noreferrer"
                 className="px-4 py-2 border border-green text-green rounded hover:bg-green/10 transition"
