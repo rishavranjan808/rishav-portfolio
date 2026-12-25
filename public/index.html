@@ -159,6 +159,15 @@ section.rx-alt{background:linear-gradient(var(--bg2),var(--bg))}
 @media(max-width:900px){.rx-about{grid-template-columns:1fr}.rx-nav .rx-links{display:none}.rx-wm{font-size:320px}}
 @media(max-width:700px){.rx-wrap{padding:0 22px}.rx-grid,.rx-sk{grid-template-columns:1fr}.rx-fc.rx-a{left:-8px}.rx-fc.rx-b{right:-8px}.rx-s{padding:72px 0}.rx-sh:after{display:none}.rx-now{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rx-rv{opacity:1;transform:none}.rx-type{width:36ch}}
+
+.rx-proj .rx-links-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.rx-proj .rx-link{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;line-height:1;border-radius:999px;padding:11px 20px;text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s}
+.rx-proj .rx-link:hover{transform:translateY(-2px)}
+.rx-proj .rx-link.rx-live{background:var(--acc);color:var(--bg)}
+.rx-proj .rx-link.rx-live:hover{box-shadow:0 8px 22px rgba(94,234,212,.35)}
+.rx-proj .rx-link.rx-code{border:1.5px solid #3b4a72;color:var(--ink)}
+.rx-proj .rx-link.rx-code:hover{border-color:var(--acc)}
+
 </style>
 </head>
 
@@ -173,7 +182,7 @@ section.rx-alt{background:linear-gradient(var(--bg2),var(--bg))}
 <a class="rx-links" href="#skills">Skills</a>
 <a class="rx-links" href="#education">Education</a>
 <a class="rx-links" href="#contact">Contact</a>
-<a class="rx-pill" href="Rishav_Ranjan_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+<a class="rx-pill" href="Rishav_Ranjan.pdf" target="_blank" rel="noopener">Resume</a>
 </div>
 </nav>
 
@@ -306,13 +315,21 @@ section.rx-alt{background:linear-gradient(var(--bg2),var(--bg))}
 <h3>DermaVoice</h3>
 <p>A multimodal, voice-enabled AI skin-health assistant that combines speech recognition, image understanding, and text-to-speech to deliver conversational skin assessments. Integrates Groq Whisper for symptom transcription, a vision-language LLM for analysing skin images alongside patient-reported symptoms, and Deepgram for natural speech generation. Built with Streamlit and Python, featuring audio validation, transcript checks, urgent-symptom screening, and temporary file cleanup.</p>
 <div class="rx-chips"><span>Multimodal AI</span><span>Voice AI</span><span>Guardrails</span><span>Speech-to-Text</span><span>Text-to-Speech</span></div>
+<div class="rx-links-row">
+<span><a class="rx-link rx-live" href="https://dermavoice.streamlit.app/" target="_blank" rel="noopener">Live demo ↗</a></span>
+<span><a class="rx-link rx-code" href="https://github.com/rishavranjan808/DermaVoice" target="_blank" rel="noopener">Code ↗</a></span>
+</div>
 </div>
 
 <div class="rx-card rx-proj rx-rv">
 <div class="rx-no">05 / 06</div>
 <h3>AskDB</h3>
-<p>An AI-powered Text-to-SQL assistant that converts natural language questions into executable SQL queries using LangChain, Llama 3 (Groq API), and Zero-Shot ReAct prompting. The agent dynamically selects database tools, reasons through multi-step queries, executes SQL, and handles errors autonomously. Supports SQLite and MySQL through SQLAlchemy, with a Streamlit chat interface featuring conversation memory and real-time streaming of agent execution.</p>
+<p>An AI-powered Text-to-SQL assistant that converts natural language questions into executable SQL using a LangChain tool-calling agent and GPT-OSS 120B on the Groq API. The agent inspects the schema, writes and runs queries, recovers from errors, and shows the exact SQL behind every answer. Supports SQLite and MySQL through SQLAlchemy, with read-only guardrails, off-topic handling, conversation memory for follow-up questions, and real-time streaming of agent steps in a Streamlit chat interface.</p>
 <div class="rx-chips"><span>Text-to-SQL</span><span>Agentic AI</span><span>LangChain</span><span>Groq API</span><span>SQLAlchemy</span></div>
+<div class="rx-links-row">
+<a class="rx-link rx-live" href="https://askmydbsql.streamlit.app/" target="_blank" rel="noopener">Live demo ↗</a>
+<a class="rx-link rx-code" href="https://github.com/rishavranjan808/AskDB" target="_blank" rel="noopener">Code ↗</a>
+</div>
 </div>
 
 
